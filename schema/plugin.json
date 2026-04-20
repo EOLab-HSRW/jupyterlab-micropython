@@ -1,0 +1,8 @@
+{
+  "jupyter.lab.shortcuts": [],
+  "title": "@eolab-hsrw/jupyterlab-micropython",
+  "description": "@eolab-hsrw/jupyterlab-micropython settings.",
+  "type": "object",
+  "properties": {},
+  "additionalProperties": false
+}

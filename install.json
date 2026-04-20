@@ -1,0 +1,5 @@
+{
+  "packageManager": "python",
+  "packageName": "eolab_hsrw_jupyterlab_micropython",
+  "uninstallInstructions": "Use your Python package manager (pip, conda, etc.) to uninstall the package eolab_hsrw_jupyterlab_micropython"
+}

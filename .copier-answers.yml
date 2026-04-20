@@ -1,0 +1,15 @@
+# Changes here will be overwritten by Copier; NEVER EDIT MANUALLY
+_commit: v4.5.2
+_src_path: https://github.com/jupyterlab/extension-template
+author_email: eolab@hsrw.eu
+author_name: Harley Lara
+has_ai_rules: false
+has_binder: false
+has_settings: true
+kind: frontend
+labextension_name: '@eolab-hsrw/jupyterlab-micropython'
+project_short_description: A Jupyterlab extension for MicroPython development.
+python_name: eolab_hsrw_jupyterlab_micropython
+repository: https://github.com/eolab-hsrw/jupyterlab-micropython
+test: true
+

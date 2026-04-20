@@ -1,0 +1,344 @@
+@import url('base.css');
+@import '@xterm/xterm/css/xterm.css';
+
+.jp-MicroPythonSidebar {
+  min-width: 300px;
+  overflow: auto;
+  background: var(--jp-layout-color1);
+}
+
+.jp-MicroPythonSidebar-body {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 12px;
+}
+
+.jp-MicroPythonSidebar-hero,
+.jp-MicroPythonSidebar-section,
+.jp-MicroPythonSidebar-message,
+.jp-MicroPythonTerminal-toolbar,
+.jp-MicroPythonTerminal-footer {
+  background: var(--jp-layout-color1);
+  border: 1px solid var(--jp-border-color2);
+  border-radius: 10px;
+  box-shadow: var(--jp-elevation-z1);
+}
+
+.jp-MicroPythonSidebar-hero {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px;
+}
+
+.jp-MicroPythonSidebar-heroCopy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  min-width: 0;
+}
+
+.jp-MicroPythonSidebar-eyebrow {
+  color: var(--jp-ui-font-color2);
+  font-size: var(--jp-ui-font-size0);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.jp-MicroPythonSidebar-title {
+  margin: 0;
+  font-size: var(--jp-ui-font-size3);
+  font-weight: 700;
+}
+
+.jp-MicroPythonSidebar-subtitle,
+.jp-MicroPythonSidebar-sectionDescription {
+  margin: 0;
+  color: var(--jp-ui-font-color2);
+  font-size: var(--jp-ui-font-size0);
+  line-height: 1.45;
+}
+
+.jp-MicroPythonSidebar-statusChip,
+.jp-MicroPythonTerminal-statusValue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 24px;
+  padding: 0 10px;
+  border: 1px solid var(--jp-border-color2);
+  border-radius: 999px;
+  background: var(--jp-layout-color2);
+  color: var(--jp-ui-font-color1);
+  font-size: var(--jp-ui-font-size0);
+  font-weight: 600;
+  line-height: 1;
+  text-transform: capitalize;
+}
+
+.jp-MicroPythonSidebar-statusChip[data-status='connected'],
+.jp-MicroPythonTerminal-statusValue[data-status='connected'] {
+  border-color: color-mix(in srgb, var(--jp-success-color1) 35%, var(--jp-border-color2));
+  background: color-mix(in srgb, var(--jp-success-color1) 14%, var(--jp-layout-color1));
+}
+
+.jp-MicroPythonSidebar-statusChip[data-status='error'],
+.jp-MicroPythonTerminal-statusValue[data-status='error'] {
+  border-color: color-mix(in srgb, var(--jp-error-color1) 45%, var(--jp-border-color2));
+  background: color-mix(in srgb, var(--jp-error-color1) 14%, var(--jp-layout-color1));
+}
+
+.jp-MicroPythonSidebar-statusChip[data-status='connecting'],
+.jp-MicroPythonSidebar-statusChip[data-status='disconnecting'],
+.jp-MicroPythonTerminal-statusValue[data-status='connecting'],
+.jp-MicroPythonTerminal-statusValue[data-status='disconnecting'] {
+  border-color: color-mix(in srgb, var(--jp-warn-color1) 40%, var(--jp-border-color2));
+  background: color-mix(in srgb, var(--jp-warn-color1) 16%, var(--jp-layout-color1));
+}
+
+.jp-MicroPythonSidebar-statusChip-header {
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.jp-MicroPythonSidebar-section {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+}
+
+.jp-MicroPythonSidebar-sectionTitleRow {
+  display: flex;
+  align-items: center;
+  margin-bottom: -6px;
+}
+
+.jp-MicroPythonSidebar-sectionTitle {
+  margin: 0;
+  font-size: var(--jp-ui-font-size1);
+  font-weight: 700;
+}
+
+.jp-MicroPythonSidebar-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(118px, 1fr));
+  gap: 8px;
+}
+
+.jp-MicroPythonSidebar-grid-compact {
+  grid-template-columns: 1fr;
+}
+
+.jp-MicroPythonSidebar-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+  padding: 10px 12px;
+  border: 1px solid var(--jp-border-color2);
+  border-radius: 8px;
+  background: var(--jp-layout-color2);
+}
+
+.jp-MicroPythonSidebar-fieldLabel,
+.jp-MicroPythonSidebar-label,
+.jp-MicroPythonTerminal-toolbarLabel,
+.jp-MicroPythonTerminal-subtitle,
+.jp-MicroPythonTerminal-message {
+  color: var(--jp-ui-font-color2);
+  font-size: var(--jp-ui-font-size0);
+}
+
+.jp-MicroPythonSidebar-fieldValue {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  font-size: var(--jp-ui-font-size1);
+  font-weight: 600;
+}
+
+.jp-MicroPythonSidebar-control {
+  display: grid;
+  gap: 6px;
+}
+
+.jp-MicroPythonSidebar-input,
+.jp-MicroPythonTerminal-baudInput {
+  width: 100%;
+  min-height: 30px;
+  box-sizing: border-box;
+  padding: 0 10px;
+  border: 1px solid var(--jp-border-color2);
+  border-radius: 6px;
+  background: var(--jp-layout-color0);
+  color: var(--jp-ui-font-color1);
+}
+
+.jp-MicroPythonSidebar-input:focus,
+.jp-MicroPythonTerminal-baudInput:focus {
+  outline: 2px solid color-mix(in srgb, var(--jp-brand-color1) 35%, transparent);
+  outline-offset: 0;
+  border-color: var(--jp-brand-color1);
+}
+
+.jp-MicroPythonSidebar-buttons,
+.jp-MicroPythonTerminal-buttonGroup {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.jp-MicroPythonSidebar-buttons-single {
+  grid-template-columns: 1fr;
+}
+
+.jp-MicroPythonSidebar-button,
+.jp-MicroPythonTerminal-button {
+  width: 100%;
+  min-height: 30px;
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.jp-MicroPythonSidebar-button-secondary,
+.jp-MicroPythonTerminal-button-secondary {
+  background: var(--jp-layout-color2);
+}
+
+.jp-MicroPythonSidebar-hint {
+  padding: 10px 12px;
+  border-left: 3px solid var(--jp-border-color2);
+  border-radius: 0 8px 8px 0;
+  background: var(--jp-layout-color2);
+  color: var(--jp-ui-font-color2);
+  font-size: var(--jp-ui-font-size0);
+  line-height: 1.45;
+}
+
+.jp-MicroPythonSidebar-message,
+.jp-MicroPythonTerminal-footer {
+  padding: 10px 12px;
+}
+
+.jp-MicroPythonSidebar-message {
+  color: var(--jp-ui-font-color2);
+  font-size: var(--jp-ui-font-size0);
+}
+
+.jp-MicroPythonSidebar-message[data-severity='error'],
+.jp-MicroPythonTerminal-message[data-severity='error'] {
+  color: var(--jp-error-color1);
+}
+
+.jp-MicroPythonTerminal {
+  min-width: 460px;
+  min-height: 320px;
+  background: var(--jp-layout-color0);
+}
+
+.jp-MicroPythonTerminal-root {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  min-height: 320px;
+  padding: 12px;
+  background: var(--jp-layout-color0);
+}
+
+.jp-MicroPythonTerminal-toolbar {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px;
+  flex-wrap: wrap;
+}
+
+.jp-MicroPythonTerminal-leadingGroup,
+.jp-MicroPythonTerminal-controls,
+.jp-MicroPythonTerminal-identity,
+.jp-MicroPythonTerminal-titleGroup,
+.jp-MicroPythonTerminal-baudGroup {
+  display: flex;
+}
+
+.jp-MicroPythonTerminal-controls,
+.jp-MicroPythonTerminal-identity,
+.jp-MicroPythonTerminal-baudGroup {
+  align-items: center;
+  gap: 8px;
+}
+
+.jp-MicroPythonTerminal-leadingGroup,
+.jp-MicroPythonTerminal-titleGroup {
+  flex-direction: column;
+}
+
+.jp-MicroPythonTerminal-titleGroup {
+  gap: 4px;
+}
+
+.jp-MicroPythonTerminal-controls {
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.jp-MicroPythonTerminal-title {
+  font-size: var(--jp-ui-font-size2);
+  font-weight: 700;
+}
+
+.jp-MicroPythonTerminal-host {
+  flex: 1 1 auto;
+  min-height: 240px;
+  padding: 12px;
+  overflow: hidden;
+  border: 1px solid var(--jp-border-color2);
+  border-radius: 10px;
+  background: var(--jp-layout-color1);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 3%);
+}
+
+.jp-MicroPythonTerminal-footer {
+  margin-top: auto;
+}
+
+.jp-MicroPythonTerminal-message {
+  display: block;
+}
+
+.jp-MicroPythonTerminal .xterm {
+  height: 100%;
+}
+
+.jp-MicroPythonTerminal .xterm-viewport,
+.jp-MicroPythonTerminal .xterm-screen,
+.jp-MicroPythonTerminal .xterm-rows {
+  background: transparent;
+}
+
+@media (max-width: 720px) {
+  .jp-MicroPythonSidebar-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .jp-MicroPythonSidebar-buttons,
+  .jp-MicroPythonTerminal-buttonGroup {
+    grid-template-columns: 1fr;
+  }
+
+  .jp-MicroPythonTerminal-controls {
+    width: 100%;
+    justify-content: stretch;
+  }
+
+  .jp-MicroPythonTerminal-baudGroup,
+  .jp-MicroPythonTerminal-buttonGroup {
+    width: 100%;
+  }
+}
